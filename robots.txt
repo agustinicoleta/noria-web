@@ -1,4 +1,28 @@
+# noriacorp.com
 User-agent: *
+Allow: /
+
+# Rastreadores de asistentes con IA: permitidos.
+# Para bloquear alguno, cambiar "Allow: /" por "Disallow: /" en su bloque.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://noriacorp.com/sitemap.xml
