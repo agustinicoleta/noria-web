@@ -1,49 +1,39 @@
 # NORIA
 
-> NORIA es una consultora de Buenos Aires para empresas argentinas: encuentra dónde la empresa pierde horas y consultas, y lo resuelve con marketing digital en 4 planes y sistemas a medida. La reunión de diagnóstico es gratis.
+> NORIA es una consultoría de IA de Buenos Aires para empresas argentinas. Con un diagnóstico 100% sin cargo encuentra qué frena a cada empresa y arma, solo para ella, el sistema que lo resuelve.
 
 Sitio: https://noriacorp.com/
-Contacto: https://noriacorp.com/#contacto
+Pedir el diagnóstico: https://noriacorp.com/#diagnostico
+Correo: hola@noriacorp.com
 Idioma: español rioplatense (es-AR). Zona de trabajo: Argentina.
-Precios en dólares estadounidenses; el cobro se hace en pesos al dólar del día.
 
-## Qué hace NORIA
+## Cómo trabaja
 
-Empieza con un diagnóstico y resuelve con dos líneas, que se pueden tomar solas o combinadas.
+1. Diagnóstico, 100% sin cargo: reunión de 30 a 40 minutos, por videollamada o en persona, y un mapa de una página con lo que frena a la empresa.
+2. Propuesta por escrito: qué se arma y cuánto sale.
+3. Prueba de 1 a 2 semanas, con seña del 30% del arranque. No se devuelve; si la empresa sigue, queda a cuenta.
+4. El sistema funcionando, con un mínimo de 3 meses.
 
-1. Planes de marketing digital (4 planes; cada uno incluye lo del anterior).
-2. Sistemas a medida, que se contratan aparte.
+## Precio
 
-## Los 4 planes de marketing digital
+Desde USD 1.500 de arranque, más un mensual según lo que incluya. El precio exacto sale del diagnóstico. Se cobra en pesos al dólar del día. Van aparte y a cargo del cliente: la inversión en anuncios, los mensajes que cobra Meta, el dominio y las licencias.
 
-Precio = arranque (se paga una vez) + mensual. Para hacer la prueba se paga una seña del 30% del arranque.
+## Qué puede resolver
 
-- Esencial: USD 500 de arranque + USD 150 por mes. Web propia, ficha de Google y WhatsApp Business ordenado. Permanencia mínima: 3 meses.
-- Pro: USD 1.000 de arranque + USD 600 por mes. Suma SEO, redes sociales y anuncios en Instagram y Facebook. Permanencia mínima: 3 meses.
-- Atiende: USD 1.800 de arranque + USD 750 por mes. Suma un asistente de WhatsApp que responde y agenda, y respuesta en Instagram que califica y agenda. Permanencia mínima: 6 meses.
-- Operador: USD 3.500 de arranque + USD 1.300 por mes. Suma una web que responde consultas, anuncios en varios canales y todo conectado a un CRM. Permanencia mínima: 6 meses.
+No hay planes ni paquetes: se arma solo lo que el diagnóstico muestra que hace falta. Por ejemplo:
 
-Van aparte y a cargo del cliente: la pauta publicitaria, los mensajes que cobra Meta, el dominio y las licencias.
+- Consultas que se pierden fuera de hora: un asistente que responde y agenda por WhatsApp o Instagram.
+- Una empresa que no aparece cuando la buscan: web, ficha de Google y posicionamiento.
+- Anuncios que traen curiosos: campañas en Meta y Google con filtro de cada contacto.
+- Presupuestos y cobros sin seguimiento: recordatorios y gestión de clientes.
+- Números que nadie tiene a mano: tableros y una IA privada con la información de la empresa.
+- Tareas a mano: automatizaciones y aplicaciones a pedido.
 
-## Sistemas a medida
-
-Sistemas armados sobre lo que cada empresa hace a mano, por ejemplo un CRM, un tablero del negocio, turnos y recordatorios o recordatorios de cobro. Desde USD 900 de instalación más un mensual; el precio exacto sale del diagnóstico.
-
-## Cómo se empieza
-
-1. Reunión de diagnóstico, por videollamada o en persona. Es gratis, y es lo único gratis.
-2. Se eligen el plan y los sistemas; cada pieza tiene su precio.
-3. NORIA arma todo con los datos de la empresa.
-4. Prueba de 1 a 2 semanas, con seña del 30% del arranque, que no se devuelve.
-5. Acuerdo firmado y permanencia mínima según el plan.
-
-## A quién le sirve
-
-Empresas argentinas que venden algo de valor alto y pierden consultas u horas en tareas hechas a mano.
+La IA de cada empresa trabaja con su propia información sobre modelos de inteligencia artificial que ya existen. NORIA no crea modelos desde cero.
 
 ## Sobre los ejemplos
 
-Los ejemplos del sitio son ilustrativos, con un negocio ficticio.
+Los ejemplos del sitio son ilustrativos, con una empresa ficticia.
 
 ## Páginas
 
