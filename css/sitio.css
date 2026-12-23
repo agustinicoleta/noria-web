@@ -171,14 +171,40 @@ h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1.04;letter-spacing:-.04em}
 
 /* ---------- 2 · qué hacemos ---------- */
 .oficios__titulo{font-size:1.05rem;font-family:var(--texto);font-weight:500;letter-spacing:0;color:var(--tinta-tenue);margin-bottom:var(--e6)}
-.oficio{display:grid;grid-template-columns:auto minmax(14rem,19rem);justify-content:space-between;align-items:end;gap:var(--e5) var(--e7);padding-block:clamp(1.5rem,3.4vw,2.75rem);border-top:1px solid var(--linea)}
-.oficio:last-child{border-bottom:1px solid var(--linea)}
-.oficio h3{font-size:clamp(2.3rem,7.4vw,6.5rem);line-height:1;letter-spacing:-.05em;text-wrap:nowrap}
-.oficio p{color:var(--tinta-suave);font-size:1.1rem;padding-bottom:.6em}
+.oficios__lista{display:grid;gap:clamp(.9rem,1.6vw,1.25rem)}
+.oficio{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,21rem);align-items:center;gap:var(--e6) clamp(1.5rem,5vw,4rem);padding:clamp(1.5rem,3.6vw,3rem);overflow:hidden}
+.oficio h3{font-size:clamp(2.1rem,5.4vw,4.5rem);line-height:1;letter-spacing:-.045em}
+.oficio p{margin-top:.9rem;max-width:26rem;color:var(--tinta-suave);font-size:clamp(1.05rem,1.4vw,1.2rem)}
+.oficio:nth-child(2) h3{color:var(--oro)}
+.js .oficio.ver{transition-duration:1.1s,1.3s,1.3s;translate:0 2.5rem;scale:.97}
+.js .oficio.ver.es-vista{translate:0 0;scale:1}
+/* escenas: cada una se mueve sola, en bucle, mientras el panel está a la vista */
+.vin{position:relative;display:grid;gap:.55rem;font-size:.9rem;color:var(--tinta-suave)}
+.vin span{display:flex;align-items:center;gap:.6rem;padding:.7rem .95rem;border-radius:.85rem;background:rgba(244,241,234,.045);box-shadow:inset 0 0 0 1px var(--linea);white-space:nowrap}
+.mov .es-vista .vin span{animation:turno 6s var(--calma) infinite;animation-delay:calc(var(--n)*2s)}
+@keyframes turno{0%,38%,100%{color:var(--tinta-tenue);background:rgba(244,241,234,.035);box-shadow:inset 0 0 0 1px var(--linea);transform:none}
+  8%,30%{color:var(--tinta);background:rgba(228,197,137,.12);box-shadow:inset 0 0 0 1px rgba(228,197,137,.6);transform:translateX(.35rem)}}
+/* consultoría: una línea recorre la lista y marca dónde se pierde tiempo */
+.vin--busca i{position:absolute;left:0;right:0;top:-1.4rem;height:2.8rem;border-radius:.85rem;background:linear-gradient(180deg,transparent,rgba(228,197,137,.14),transparent);opacity:0}
+.mov .es-vista .vin--busca i{animation:barre 6s linear infinite}
+@keyframes barre{0%{transform:translateY(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(10.4rem);opacity:0}}
+/* marketing: cuatro canales alrededor de la rueda, que gira */
+.vin--canales{grid-template-columns:1fr 1fr;gap:2.6rem .9rem}
+.vin--canales span{justify-content:center}
+.vin--canales svg{position:absolute;left:50%;top:50%;width:2.2rem;height:2.2rem;margin:-1.1rem 0 0 -1.1rem;color:var(--oro);stroke-width:60}
+.mov .es-vista .vin--canales svg{animation:gira 14s linear infinite}
+.mov .es-vista .vin--canales span{animation-name:canal;animation-duration:8s}
+@keyframes canal{0%,30%,100%{color:var(--tinta-tenue);background:rgba(244,241,234,.035);box-shadow:inset 0 0 0 1px var(--linea);transform:none}
+  6%,22%{color:var(--oro-tinta);background:var(--oro);box-shadow:none;transform:scale(1.04)}}
+/* sistemas: las tareas se tildan solas */
+.vin--hecho svg{flex:none;width:1.35rem;height:1.35rem;padding:.2rem;border-radius:50%;color:var(--oro-tinta);background:var(--oro)}
+.mov .es-vista .vin--hecho span{animation-name:hecho;animation-duration:7s;animation-delay:calc(var(--n)*1.2s);animation-fill-mode:backwards}
+.mov .es-vista .vin--hecho svg{animation:tilde 7s var(--calma) infinite backwards;animation-delay:calc(var(--n)*1.2s)}
+@keyframes hecho{0%,6%,94%,100%{color:var(--tinta-tenue);box-shadow:inset 0 0 0 1px var(--linea)}16%,86%{color:var(--tinta);box-shadow:inset 0 0 0 1px rgba(228,197,137,.45)}}
+@keyframes tilde{0%,6%,94%,100%{transform:scale(.4);opacity:.15}16%,86%{transform:none;opacity:1}}
+@media (max-width:56rem){.oficio{grid-template-columns:1fr}.oficio h3{font-size:clamp(2.2rem,10.5vw,3.5rem)}.vin{max-width:22rem}}
 .js .oficio .pal-luz{opacity:.16;transition:opacity .6s}
 .js .oficio .pal-luz.es-luz{opacity:1}
-.oficio:nth-child(2) h3{color:var(--oro)}
-@media (max-width:56rem){.oficio{grid-template-columns:1fr;align-items:start}.oficio h3{text-wrap:balance;font-size:clamp(2.6rem,13vw,5rem)}.oficio p{padding:0}}
 
 /* ---------- 3 · producto vivo ---------- */
 .demos{position:relative;padding-block:var(--seccion)}
@@ -318,13 +344,10 @@ h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1.04;letter-spacing:-.04em}
 .rubros__otro{flex-basis:100%;margin-top:.75rem;color:var(--tinta-suave)}
 
 /* ---------- 8 · por escrito ---------- */
-.escrito__rejilla{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:var(--e6) clamp(1.5rem,4vw,4rem);align-items:start}
+.escrito__rejilla{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--e6) clamp(1.5rem,4vw,4rem);align-items:start}
 .escrito__col h3{font:500 1rem/1.2 var(--texto);letter-spacing:0;color:var(--tinta-tenue);padding-bottom:1rem;border-bottom:1px solid var(--linea)}
 .escrito__col li{display:grid;grid-template-columns:1.4rem 1fr;gap:.7rem;padding-block:.9rem;border-bottom:1px solid var(--linea);font-size:1.08rem}
 .escrito__col svg{width:1.3rem;height:1.3rem;margin-top:.15rem;color:var(--oro);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.escrito__col--no li{color:var(--tinta-suave)}
-.escrito__col--no svg{color:var(--tinta-tenue)}
-@media (max-width:62rem){.escrito__rejilla{grid-template-columns:1fr 1fr}.escrito__rejilla h2{grid-column:1/-1}}
 @media (max-width:40rem){.escrito__rejilla{grid-template-columns:1fr}}
 
 /* ---------- 9 · preguntas ---------- */

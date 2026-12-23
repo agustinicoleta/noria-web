@@ -41,9 +41,9 @@ Sistemas armados sobre lo que cada empresa hace a mano, por ejemplo un CRM, un t
 
 Empresas argentinas que venden algo de valor alto y pierden consultas u horas en tareas hechas a mano.
 
-## Lo que NORIA no promete
+## Sobre los ejemplos
 
-Una cantidad de ventas ni de clientes nuevos, ni cuánto van a rendir los anuncios. No muestra casos de éxito que no tiene: los ejemplos del sitio son ilustrativos.
+Los ejemplos del sitio son ilustrativos, con un negocio ficticio.
 
 ## Páginas
 

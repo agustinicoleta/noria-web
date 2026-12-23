@@ -418,17 +418,41 @@
   <div class="contenedor">
     <h2 class="oficios__titulo ver">Qué hacemos</h2>
     <ul class="oficios__lista">
-      <li class="oficio">
-        <h3 data-enciende>Consultoría</h3>
-        <p class="ver">Encontramos dónde tu empresa pierde horas y consultas.</p>
+      <li class="oficio vidrio ver">
+        <div class="oficio__texto">
+          <h3 data-enciende>Consultoría</h3>
+          <p>Encontramos dónde tu empresa pierde horas y consultas.</p>
+        </div>
+        <div class="vin vin--busca" aria-hidden="true">
+          <span style="--n:0">Consultas sin responder</span>
+          <span style="--n:1">Turnos a mano</span>
+          <span style="--n:2">Presupuestos sin seguir</span>
+          <i></i>
+        </div>
       </li>
-      <li class="oficio">
-        <h3 data-enciende>Marketing digital</h3>
-        <p class="ver">Web, Google, redes y anuncios, a cargo nuestro.</p>
+      <li class="oficio vidrio ver" data-demora="1">
+        <div class="oficio__texto">
+          <h3 data-enciende>Marketing digital</h3>
+          <p>Web, Google, redes y anuncios, a cargo nuestro.</p>
+        </div>
+        <div class="vin vin--canales" aria-hidden="true">
+          <span style="--n:0">Web</span>
+          <span style="--n:1">Google</span>
+          <span style="--n:3">Anuncios</span>
+          <span style="--n:2">Redes</span>
+          <svg><use href="#noria-marca"/></svg>
+        </div>
       </li>
-      <li class="oficio">
-        <h3 data-enciende>Sistemas a medida</h3>
-        <p class="ver">Turnos, seguimientos y avisos que hoy hacés a mano, hechos solos.</p>
+      <li class="oficio vidrio ver" data-demora="2">
+        <div class="oficio__texto">
+          <h3 data-enciende>Sistemas a medida</h3>
+          <p>Turnos, seguimientos y avisos que hoy hacés a mano, hechos solos.</p>
+        </div>
+        <div class="vin vin--hecho" aria-hidden="true">
+          <span style="--n:0"><svg><use href="#tilde"/></svg>Turno confirmado</span>
+          <span style="--n:1"><svg><use href="#tilde"/></svg>Recordatorio enviado</span>
+          <span style="--n:2"><svg><use href="#tilde"/></svg>Seguimiento hecho</span>
+        </div>
       </li>
     </ul>
   </div>
@@ -624,14 +648,6 @@
         <li><svg aria-hidden="true"><use href="#tilde"/></svg>Qué incluye cada pieza.</li>
         <li><svg aria-hidden="true"><use href="#tilde"/></svg>Cuánto cuesta: arranque, mensual y lo que va aparte.</li>
         <li><svg aria-hidden="true"><use href="#tilde"/></svg>Que tus cuentas y tus datos son tuyos.</li>
-      </ul>
-    </div>
-    <div class="escrito__col escrito__col--no ver" data-demora="1">
-      <h3>Lo que no prometemos</h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>Una cantidad de ventas.</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>Cuánto van a rendir los anuncios.</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>Casos de éxito que todavía no tenemos.</li>
       </ul>
     </div>
   </div>
