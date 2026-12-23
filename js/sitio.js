@@ -1,4 +1,4 @@
-/* NORIA · sitio v6 (2026-12-21). Sin dependencias. */
+/* NORIA · sitio v6.1 (2026-12-22). Sin dependencias. Nada se mueve atado al scroll. */
 (function () {
   'use strict';
 
@@ -15,12 +15,9 @@
   raiz.classList.add('js');
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var angosto = window.matchMedia('(max-width: 56rem)');
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var limitar = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
-  var mezclar = function (a, b, t) { return a + (b - a) * t; };
-  var suavizar = function (t) { return t * t * (3 - 2 * t); };
   var hayOjo = 'IntersectionObserver' in window;
   if (!reducido) raiz.classList.add('mov');
 
@@ -79,33 +76,24 @@
     Object.keys(porId).forEach(function (id) { var s = document.getElementById(id); if (s) ojoMenu.observe(s); });
   }
 
-  /* ---------- texto que se enciende con el scroll ---------- */
-  var encendidos = $$('[data-enciende]').map(function (h) {
+  /* ---------- texto que se enciende al entrar (por tiempo, una sola vez) ---------- */
+  $$('[data-enciende]').forEach(function (h) {
     var palabras = h.textContent.trim().split(/\s+/);
     h.textContent = '';
     var pals = palabras.map(function (t, i) {
       var s = document.createElement('span');
       s.className = 'pal-luz';
       s.textContent = t;
+      s.style.transitionDelay = (i * 110) + 'ms';
       h.appendChild(s);
       if (i < palabras.length - 1) h.appendChild(document.createTextNode(' '));
       return s;
     });
-    if (reducido) pals.forEach(function (s) { s.classList.add('es-luz'); });
-    return { h: h, pals: pals };
+    var encender = function () { pals.forEach(function (s) { s.classList.add('es-luz'); }); };
+    if (reducido || !hayOjo) { encender(); return; }
+    var listo = false;
+    mirar(h, function (visible) { if (visible && !listo) { listo = true; encender(); } }, 0.6);
   });
-
-  /* ---------- el recorrido fijo de una consulta ---------- */
-  var recorrido = $('#recorrido');
-  var pasosRecorrido = $$('#recorrido-pasos li');
-  var listaRecorrido = $('#recorrido-pasos');
-  var paneles = $$('[data-panel]');
-  var cuadros = $$('[data-f]').map(function (el) { return { el: el, f: parseFloat(el.getAttribute('data-f')) }; });
-  var kan = $('#kan');
-  var tablaConsultas = $('#tabla-consultas');
-  var tablaTurnos = $('#tabla-turnos');
-  var panelFrente = -1;
-  if (recorrido && !reducido) recorrido.classList.add('es-fijo');
 
   function contar(el, fin, dura) {
     if (!el) return;
@@ -117,103 +105,55 @@
     })();
   }
 
-  function pintarRecorrido(p) {
-    var f = p * 7.8;
-    var paso = f < 1.5 ? 0 : f < 4.3 ? 1 : f < 6.2 ? 2 : 3;
-    var frente = f < 4.3 ? 0 : f < 6.2 ? 1 : 2;
-    pasosRecorrido.forEach(function (li, i) { li.classList.toggle('es-actual', i === paso); });
-    if (listaRecorrido) listaRecorrido.style.setProperty('--paso', String(paso));
-    cuadros.forEach(function (c) { c.el.classList.toggle('es-on', f >= c.f); });
-    if (kan) kan.setAttribute('data-e', f < 4.9 ? '0' : f < 5.5 ? '1' : '2');
-    if (frente !== panelFrente) {
-      panelFrente = frente;
-      paneles.forEach(function (el, i) { el.classList.toggle('es-frente', i === frente); });
-      if (frente === 2) { contar(tablaConsultas, 38, 900); contar(tablaTurnos, 21, 900); }
-    }
-  }
-
-  /* ---------- movimiento atado al scroll ---------- */
-  var avance = $('#avance');
-  var noria = $('#noria');
-  var noriaEje = $('#noria-eje');
-  var luzFondo = $('.fondo__luz');
-  var contacto = $('#contacto');
-  var linea = $('#linea');
-  var lineaRueda = $('#linea-rueda');
-  var listaPasos = $$('.paso');
-
-  function alScrollear() {
-    var y = window.scrollY || 0;
-    var alto = window.innerHeight;
-    var ancho = window.innerWidth;
-    if (barra) barra.classList.toggle('es-solida', y > 24);
-    if (reducido) return;
-
-    if (avance) {
-      var total = raiz.scrollHeight - alto;
-      avance.style.transform = 'scaleX(' + (total > 0 ? limitar(y / total, 0, 1) : 0).toFixed(4) + ')';
-    }
-
-    /* la noria: asoma en la apertura, se corre al costado y vuelve en el cierre */
-    if (noria && noriaEje) {
-      var sale = suavizar(limitar(y / (alto * 0.9), 0, 1));
-      var vuelve = 0;
-      if (contacto) {
-        var rcon = contacto.getBoundingClientRect();
-        vuelve = suavizar(limitar((alto - rcon.top) / (alto * 0.9), 0, 1));
-      }
-      var chico = ancho < 720;
-      var x = mezclar(0, ancho * (chico ? 0.42 : 0.33), sale) * (1 - vuelve);
-      var yy = mezclar(0, -alto * 0.56, sale) * (1 - vuelve) + vuelve * -alto * 0.06;
-      var escala = mezclar(mezclar(1, chico ? 0.8 : 0.9, sale), 1, vuelve);
-      var opacidad = mezclar(mezclar(1, chico ? 0.26 : 0.32, sale), 0.85, vuelve);
-      noria.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px,0) scale(' + escala.toFixed(3) + ')';
-      noria.style.opacity = opacidad.toFixed(3);
-      noriaEje.style.transform = 'rotate(' + (y * 0.035).toFixed(2) + 'deg)';
-      if (luzFondo) luzFondo.style.setProperty('--luz', Math.max(1 - sale, vuelve * 0.8).toFixed(3));
-    }
-
-    encendidos.forEach(function (f) {
-      var r = f.h.getBoundingClientRect();
-      if (r.top > alto * 1.2 || r.bottom < -alto * 0.2) return;
-      var p = limitar((alto * 0.92 - r.top) / (alto * 0.4), 0, 1);
-      var n = Math.round(p * f.pals.length);
-      f.pals.forEach(function (s, i) { s.classList.toggle('es-luz', i < n); });
-    });
-
-    if (recorrido) {
-      var rr = recorrido.getBoundingClientRect();
-      var tramo = rr.height - alto;
-      if (rr.top < alto && rr.bottom > 0 && tramo > 0) pintarRecorrido(limitar(-rr.top / tramo, 0, 1));
-    }
-
-    if (linea) {
-      var rp = linea.getBoundingClientRect();
-      if (rp.top < alto * 1.2 && rp.bottom > -alto * 0.2) {
-        var vertical = angosto.matches;
-        var av = vertical
-          ? limitar((alto * 0.62 - rp.top) / Math.max(1, rp.height), 0, 1)
-          : limitar((alto * 0.86 - rp.top) / (alto * 0.5), 0, 1);
-        linea.style.setProperty('--avance', av.toFixed(3));
-        if (lineaRueda) {
-          var largo = (vertical ? rp.height : rp.width) - lineaRueda.offsetWidth;
-          var d = (av * Math.max(0, largo)).toFixed(1);
-          lineaRueda.style.transform = (vertical ? 'translate3d(0,' + d + 'px,0)' : 'translate3d(' + d + 'px,0,0)') + ' rotate(' + (av * 900).toFixed(1) + 'deg)';
+  /* ---------- el recorrido de una consulta: cada pantalla se anima sola al aparecer ---------- */
+  var kan = $('#kan');
+  var animar = !reducido && hayOjo;
+  if (animar) {
+    raiz.classList.add('vivo');
+    if (kan) kan.setAttribute('data-e', '0');
+    $$('[data-panel]').forEach(function (panel) {
+      var listo = false;
+      mirar(panel, function (visible) {
+        if (!visible || listo) return;
+        listo = true;
+        panel.classList.add('es-vista');
+        $$('[data-f]', panel).forEach(function (el, i) {
+          setTimeout(function () { el.classList.add('es-on'); }, 350 + i * 520);
+        });
+        if (kan && panel.contains(kan)) {
+          setTimeout(function () { kan.setAttribute('data-e', '1'); }, 700);
+          setTimeout(function () { kan.setAttribute('data-e', '2'); }, 1600);
         }
-        listaPasos.forEach(function (li, i) { li.classList.toggle('es-pasado', av >= i / listaPasos.length - 0.001 && av > 0.02); });
-      }
-    }
+        var c = $('#tabla-consultas', panel), t = $('#tabla-turnos', panel);
+        if (c) contar(c, 38, 1100);
+        if (t) contar(t, 21, 1100);
+      }, 0.35);
+    });
   }
 
-  var pendiente = false;
-  function pedir() {
-    if (document.visibilityState === 'hidden') { alScrollear(); return; }
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(function () { pendiente = false; alScrollear(); });
+  /* ---------- cómo trabajamos: la línea se completa sola al aparecer ---------- */
+  var linea = $('#linea');
+  var listaPasos = $$('.paso');
+  if (linea && animar) {
+    linea.style.setProperty('--avance', '0');
+    var lineaLista = false;
+    mirar(linea, function (visible) {
+      if (!visible || lineaLista) return;
+      lineaLista = true;
+      linea.style.setProperty('--avance', '1');
+      listaPasos.forEach(function (li, i) {
+        setTimeout(function () { li.classList.add('es-pasado'); }, 150 + i * 260);
+      });
+    }, 0.25);
+  } else {
+    listaPasos.forEach(function (li) { li.classList.add('es-pasado'); });
   }
-  window.addEventListener('scroll', pedir, { passive: true });
-  window.addEventListener('resize', pedir);
+
+  /* ---------- barra: se vuelve sólida al bajar (lo único que mira el scroll) ---------- */
+  function alScrollear() {
+    if (barra) barra.classList.toggle('es-solida', (window.scrollY || 0) > 24);
+  }
+  window.addEventListener('scroll', alScrollear, { passive: true });
   alScrollear();
 
   /* ---------- respuesta al cursor ---------- */
