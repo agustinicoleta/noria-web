@@ -6,8 +6,8 @@
   --oro:#E4C589; --oro-hondo:#B0833E; --oro-tinta:#1A1408;
   --cian:#8AD8E8;
   --linea:rgba(244,241,234,.1); --linea-fuerte:rgba(244,241,234,.22);
-  --titulos:"Bricolage Grotesque",system-ui,sans-serif;
-  --texto:"Instrument Sans",system-ui,sans-serif;
+  --titulos:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
+  --texto:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
   --e2:.5rem; --e3:.75rem; --e4:1rem; --e5:1.5rem; --e6:2rem; --e7:3rem; --e8:4.5rem;
   --seccion:clamp(5.5rem,12vw,10.5rem);
   --barra-alto:4.5rem;
@@ -39,22 +39,30 @@ button,input,select,textarea{font:inherit;color:inherit}
 .contenedor{width:100%;max-width:78rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
 main{position:relative;z-index:1}
 .seccion{padding-block:var(--seccion);position:relative}
-h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1;letter-spacing:-.035em}
+h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1.04;letter-spacing:-.04em}
 .bajada{margin-top:var(--e5);max-width:34rem;color:var(--tinta-suave);font-size:clamp(1.05rem,1.5vw,1.25rem)}
 .cabeza{margin-bottom:clamp(2.5rem,6vw,4.5rem)}
 .rotulo{display:inline-block;font-size:.78rem;letter-spacing:.01em;color:var(--tinta-tenue)}
 
 /* ---------- vidrio ---------- */
-.vidrio{position:relative;border-radius:var(--r);
-  background:linear-gradient(155deg,rgba(244,241,234,.085),rgba(244,241,234,.022) 42%,rgba(228,197,137,.04));
+@property --ang{syntax:"<angle>";inherits:false;initial-value:150deg}
+.vidrio{--vidrio-base:linear-gradient(155deg,rgba(244,241,234,.085),rgba(244,241,234,.022) 42%,rgba(228,197,137,.04));
+  position:relative;border-radius:var(--r);
+  background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.11) 50%,transparent 56%) 140% 0/280% 100% no-repeat,var(--vidrio-base);
   -webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 40px 70px -40px rgba(0,0,0,.85)}
 .vidrio::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-  background:linear-gradient(150deg,rgba(228,197,137,.6),rgba(244,241,234,.1) 28%,rgba(244,241,234,.04) 62%,rgba(228,197,137,.3));
+  background:linear-gradient(var(--ang),rgba(228,197,137,.6),rgba(244,241,234,.1) 28%,rgba(244,241,234,.04) 62%,rgba(228,197,137,.3));transition:--ang 1.1s var(--suave);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .vidrio::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;
   background:radial-gradient(24rem circle at var(--lx,50%) var(--ly,0%),rgba(228,197,137,.16),transparent 62%)}
 .vidrio.es-sobre::after{opacity:1}
+.vidrio.es-sobre::before{--ang:330deg}
+.mov .es-vista.vidrio,.mov .es-vista .vidrio{animation:destello 1.9s var(--calma) .25s both}
+.mov .es-vista.vidrio::before,.mov .es-vista .vidrio::before{animation:borde 2.6s var(--calma) both}
+@keyframes destello{from{background-position:140% 0,0 0}to{background-position:-40% 0,0 0}}
+@keyframes borde{from{--ang:-30deg}to{--ang:150deg}}
+.vidrio:active{scale:.992;transition:scale .25s var(--suave)}
 [data-inclina]{transform:perspective(1000px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg));transition:transform .6s var(--suave)}
 
 /* ---------- botón ---------- */
@@ -80,7 +88,7 @@ h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1;letter-spacing:-.035em}
   background:rgba(13,14,17,.62);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
   box-shadow:inset 0 0 0 1px var(--linea),inset 0 1px 0 rgba(255,255,255,.07),0 20px 40px -24px #000}
 .barra.es-solida .barra__dentro::before,.barra.es-abierta .barra__dentro::before{opacity:1}
-.marca{display:inline-flex;align-items:center;gap:.6rem;font:700 1.12rem/1 var(--titulos);letter-spacing:.14em}
+.marca{display:inline-flex;align-items:center;gap:.6rem;font:600 1.05rem/1 var(--titulos);letter-spacing:.2em}
 .marca svg{width:1.6rem;height:1.6rem;color:var(--oro);stroke-width:56;transition:transform 1.2s var(--suave)}
 .marca:hover svg{transform:rotate(180deg)}
 .menu{display:flex;gap:clamp(1rem,2.4vw,2rem);margin-left:auto;font-size:.95rem;color:var(--tinta-suave)}
@@ -127,7 +135,7 @@ h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1;letter-spacing:-.035em}
 /* ---------- 1 · apertura ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:calc(var(--barra-alto) + 2rem) 1.25rem 0;text-align:center}
 .hero__dentro{display:grid;justify-items:center;gap:clamp(2rem,4.5vh,3rem);padding-bottom:clamp(14rem,36vh,24rem)}
-.hero__frase{font-size:clamp(2.85rem,8.2vw,7.25rem);line-height:.95;letter-spacing:-.04em;font-weight:600}
+.hero__frase{font-size:clamp(2.6rem,7.6vw,6.75rem);line-height:1.02;letter-spacing:-.045em;font-weight:600}
 .renglon{display:block}
 .renglon--oro{color:var(--oro)}
 .pal{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
@@ -142,7 +150,7 @@ h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1;letter-spacing:-.035em}
 .hero__bajar i::after{content:"";position:absolute;inset:0;background:var(--oro);animation:gotea 2.2s var(--suave) infinite}
 @keyframes gotea{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 @media (max-width:45rem){
-  .hero__frase{font-size:clamp(2.85rem,14vw,4.5rem)}
+  .hero__frase{font-size:clamp(2.5rem,12.4vw,4.25rem)}
   .hero__dentro{padding-bottom:clamp(12rem,34vh,18rem)}
 }
 
@@ -165,7 +173,7 @@ h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1;letter-spacing:-.035em}
 .oficios__titulo{font-size:1.05rem;font-family:var(--texto);font-weight:500;letter-spacing:0;color:var(--tinta-tenue);margin-bottom:var(--e6)}
 .oficio{display:grid;grid-template-columns:auto minmax(14rem,19rem);justify-content:space-between;align-items:end;gap:var(--e5) var(--e7);padding-block:clamp(1.5rem,3.4vw,2.75rem);border-top:1px solid var(--linea)}
 .oficio:last-child{border-bottom:1px solid var(--linea)}
-.oficio h3{font-size:clamp(2.6rem,8.2vw,7.25rem);line-height:.92;letter-spacing:-.05em;text-wrap:nowrap}
+.oficio h3{font-size:clamp(2.3rem,7.4vw,6.5rem);line-height:1;letter-spacing:-.05em;text-wrap:nowrap}
 .oficio p{color:var(--tinta-suave);font-size:1.1rem;padding-bottom:.6em}
 .js .oficio .pal-luz{opacity:.16;transition:opacity .6s}
 .js .oficio .pal-luz.es-luz{opacity:1}
@@ -175,9 +183,6 @@ h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1;letter-spacing:-.035em}
 /* ---------- 3 · producto vivo ---------- */
 .demos{position:relative;padding-block:var(--seccion)}
 .recorrido__rejilla{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,44rem);justify-content:space-between;gap:clamp(2rem,6vw,5rem);align-items:center}
-.recorrido__pasos{margin-top:var(--e7);position:relative}
-.recorrido__pasos li{display:grid;grid-template-columns:4.2rem 1fr;gap:var(--e4);align-items:baseline;padding-block:1rem;border-top:1px solid var(--linea);font-size:1.12rem;color:var(--tinta)}
-.recorrido__pasos b{color:var(--oro);font-weight:500;font-size:1rem}
 .escena{display:grid;gap:var(--e5);grid-template-columns:1fr 1fr;align-items:start}
 .escena .chat{grid-row:span 2}
 .escena .rotulo{grid-column:1/-1}
@@ -258,6 +263,11 @@ h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1;letter-spacing:-.035em}
 .escalera__resumen b{color:var(--tinta);font-weight:600}
 .condiciones{margin-top:var(--e7);padding-top:var(--e5);border-top:1px solid var(--linea);display:grid;gap:.4rem;max-width:52rem;color:var(--tinta-suave)}
 .condiciones strong{color:var(--tinta);font-weight:600}
+.condiciones{border-top:0;padding-top:0;gap:1rem;justify-items:start}
+.globo{display:inline-flex;align-items:center;gap:.7rem;padding:.8rem 1.35rem;border-radius:999px;font-size:.98rem;line-height:1.35}
+.globo::selection{background:none}
+.globo strong::before{content:"";display:inline-block;width:.45rem;height:.45rem;margin-right:.7rem;border-radius:50%;background:var(--oro);vertical-align:.12em}
+@media (max-width:40rem){.globo{border-radius:1.25rem;padding:.9rem 1.1rem}}
 @media (max-width:68rem){.escalera{grid-template-columns:repeat(2,1fr);align-items:stretch}.plan{min-height:0}}
 @media (max-width:40rem){.escalera{grid-template-columns:1fr}.plan__para{min-height:0}}
 
@@ -267,12 +277,14 @@ h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1;letter-spacing:-.035em}
 .desde__precio{display:grid}
 .desde__pre{font:500 clamp(1.1rem,2vw,1.6rem)/1 var(--titulos);color:var(--tinta-suave)}
 .desde__precio b{font-size:clamp(4rem,13.5vw,11.5rem);line-height:.9;letter-spacing:-.06em;font-weight:600;color:var(--oro);white-space:nowrap}
-.desde__ejemplos li{display:grid;gap:.15rem;padding-block:.95rem;border-top:1px solid rgba(228,197,137,.2)}
-.desde__ejemplos li:first-child{border-top:0}
+.desde__ejemplos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.25rem,3vw,2.5rem)}
+.desde__ejemplos li{display:grid;gap:.15rem;align-content:start;padding-block:.95rem;border-top:1px solid rgba(228,197,137,.2)}
+.desde__ejemplos li:nth-child(-n+2){border-top:0}
+@media (max-width:40rem){.desde__ejemplos{grid-template-columns:1fr}.desde__ejemplos li:nth-child(2){border-top:1px solid rgba(228,197,137,.2)}}
 .desde__ejemplos b{font:600 1.2rem/1.2 var(--titulos);letter-spacing:-.015em}
 .desde__ejemplos span{color:var(--tinta-suave);font-size:.97rem}
 .desde__nota{grid-column:1/-1;font-size:.93rem;color:var(--tinta-suave)}
-@media (max-width:62rem){.desde{grid-template-columns:1fr}.desde__precio b{font-size:clamp(4rem,21vw,9rem)}}
+@media (max-width:62rem){.desde{grid-template-columns:1fr}.desde__precio b{font-size:clamp(3.4rem,17vw,9rem)}}
 
 /* ---------- 6 · cómo trabajamos ---------- */
 .linea{position:relative;padding-top:2.75rem}
@@ -395,7 +407,7 @@ details[open] .respuesta{animation:llega .6s var(--suave) both}
 /* ---------- celulares y pantallas táctiles: sin desenfoque, que es lo que traba el scroll ---------- */
 @media (hover:none),(max-width:56rem){
   .vidrio,.cinta,.pie,.visor__control,.barra__dentro::before{-webkit-backdrop-filter:none;backdrop-filter:none}
-  .vidrio{background:linear-gradient(155deg,rgba(40,41,46,.92),rgba(20,21,26,.94) 42%,rgba(34,30,22,.94))}
+  .vidrio{--vidrio-base:linear-gradient(155deg,rgba(40,41,46,.92),rgba(20,21,26,.94) 42%,rgba(34,30,22,.94))}
   .barra__dentro::before{background:rgba(13,14,17,.94)}
   .cinta{background:rgba(7,8,10,.9)}
   .pie{background:rgba(7,8,10,.95)}
