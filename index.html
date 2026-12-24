@@ -96,17 +96,7 @@
     "@type": "Country",
     "name": "Argentina"
    },
-   "description": "Un sistema armado para una sola empresa, sobre los cuellos de botella que muestra el diagnóstico.",
-   "offers": {
-    "@type": "Offer",
-    "priceSpecification": {
-     "@type": "PriceSpecification",
-     "minPrice": "1500",
-     "priceCurrency": "USD"
-    },
-    "description": "Arranque desde USD 1.500, más un mensual según el alcance.",
-    "url": "https://noriacorp.com/#precio"
-   }
+   "description": "Un sistema armado para una sola empresa, sobre los cuellos de botella que muestra el diagnóstico."
   },
   {
    "@type": "FAQPage",
@@ -123,10 +113,10 @@
     },
     {
      "@type": "Question",
-     "name": "¿Cuánto cuesta el sistema?",
+     "name": "¿Y después del diagnóstico?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Desde USD 1.500 de arranque, más un mensual según lo que incluya. El precio exacto sale del diagnóstico y lo ves por escrito antes de decidir. Se cobra en pesos al dólar del día. Lo que inviertas en anuncios, los mensajes que cobra Meta, el dominio y las licencias van aparte, a tu cargo."
+      "text": "Si vemos que te podemos ayudar, te mostramos qué armaríamos y te lo pasamos por escrito, con todas las condiciones. Lo leés tranquilo y decidís vos."
      }
     },
     {
@@ -134,7 +124,7 @@
      "name": "¿Cómo es la prueba?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Armamos el sistema con los datos de tu empresa y lo usás de 1 a 2 semanas. Para empezarla se paga una seña del 30% del arranque, que no se devuelve porque el trabajo ya está hecho. Si seguís, queda a cuenta y el mínimo es de 3 meses. Si no seguís, no pagás nada más."
+      "text": "Armamos el sistema con los datos de tu empresa y lo usás de 1 a 2 semanas en el día a día. Las condiciones de la prueba las ves por escrito antes de empezar."
      }
     },
     {
@@ -150,7 +140,7 @@
      "name": "¿Puedo pedir algo nuevo más adelante?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Sí. Si tu empresa necesita otra pantalla u otra automatización, la pedís, te pasamos el precio y la sumamos a tu sistema."
+      "text": "Sí. Si tu empresa necesita otra pantalla u otra automatización, la pedís, definimos juntos qué tiene que hacer y la sumamos a tu sistema."
      }
     },
     {
@@ -194,9 +184,10 @@
       <svg aria-hidden="true"><use href="#noria-marca"/></svg>NORIA
     </a>
     <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#cuenta">Tu cuenta</a>
       <a href="#resolvemos">Qué resolvemos</a>
       <a href="#ia">Tu IA</a>
-      <a href="#precio">Precio</a>
+      <a href="#trabajamos">Cómo trabajamos</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="boton boton--chico" href="#diagnostico">Pedí tu diagnóstico</a>
@@ -244,44 +235,40 @@
         <p class="marca-iso" data-z="5" style="--x:32.99%;--y:53.29%"><span class="marca-iso__mal">Cobros que se olvidan</span><span class="marca-iso__bien"><svg><use href="#tilde"/></svg>Aviso de cobro a tiempo</span></p>
     </div>
   </div>
-  <p class="rotulo hero__rotulo">Empresa de ejemplo</p>
 </section>
 
-<!-- ============ 2 · EL DIAGNÓSTICO ============ -->
-<section class="mapa" id="como">
-  <div class="contenedor mapa__rejilla">
-    <div class="mapa__texto ver">
-      <h2>Escaneamos todo tu negocio.</h2>
-      <p class="bajada">Una reunión de 30 a 40 minutos. Te llevás un mapa con lo que te frena, ordenado por lo que te cuesta.</p>
-      <p class="mapa__cargo">100% sin cargo.</p>
+<!-- ============ 2 · LA CUENTA: LO QUE SE VA A MANO ============ -->
+<section class="cuenta" id="cuenta">
+  <div class="contenedor cuenta__cabeza ver">
+    <h2>¿Cuánto te cuesta hacerlo a mano?</h2>
+    <output class="cuenta__numero num" id="cuenta-numero" for="p-horas p-valor">$8.320.000</output>
+    <p class="cuenta__estado" id="cuenta-estado"><span class="cuenta__mal"><b id="cuenta-semanas">26 semanas</b> de trabajo, cada año.</span><span class="cuenta__bien">Eso salimos a buscar.</span></p>
+  </div>
+  <div class="cuenta__campo" id="cuenta-campo" role="img" aria-label="Animación: las 52 semanas del año en bloques. Las que se van en tareas a mano se levantan en rojo; una luz las recorre y pasan a dorado."><canvas aria-hidden="true"></canvas></div>
+  <div class="contenedor">
+    <div class="perillas vidrio ver">
+      <label class="perilla"><span>Horas a mano por semana <b id="v-horas">20 h</b></span><input id="p-horas" type="range" min="4" max="80" step="1" value="20"></label>
+      <label class="perilla"><span>Valor de cada hora <b id="v-valor">$8.000</b></span><input id="p-valor" type="range" min="3000" max="25000" step="500" value="8000"></label>
     </div>
-    <div class="hoja-mapa ver" role="img" aria-label="Ejemplo del mapa que recibís: consultas sin responder, 48 por mes; turnos que no vienen, 14 por mes; horas pasando datos a mano, 22 por mes. Empezaríamos por la primera.">
-      <div aria-hidden="true">
-        <p class="hoja-mapa__titulo">Lo que frena tu empresa</p>
-        <ol>
-          <li style="--v:1;--n:0"><span>Consultas sin responder</span><b>48 <small>por mes</small></b><i></i></li>
-          <li style="--v:.56;--n:1"><span>Horas pasando datos a mano</span><b>22 <small>por mes</small></b><i></i></li>
-          <li style="--v:.36;--n:2"><span>Turnos que no vienen</span><b>14 <small>por mes</small></b><i></i></li>
-        </ol>
-        <p class="hoja-mapa__pie">Empezaríamos por acá: <strong>que cada consulta tenga respuesta.</strong></p>
-        <p class="hoja-mapa__nota">Ejemplo ilustrativo</p>
-      </div>
-    </div>
+    <p class="cuenta__nota">Mové y poné tus números. Cada bloque es una semana de tu año.</p>
   </div>
 </section>
 
-<!-- ============ 3 · PROBLEMA Y SOLUCIÓN ============ -->
+<!-- ============ 3 · DEL DESORDEN AL ORDEN ============ -->
 <section class="resuelve" id="resolvemos">
-  <div class="contenedor">
-    <h2 class="ver">Atacamos solo lo que te frena.</h2>
-    <ul class="pares" id="pares">
-      <li class="par"><p class="par__mal">Se pierden consultas a la noche.</p><i class="par__hilo" aria-hidden="true"></i><p class="par__bien">Una IA responde y agenda a toda hora.</p></li>
-      <li class="par"><p class="par__mal">Te buscan y no aparecés.</p><i class="par__hilo" aria-hidden="true"></i><p class="par__bien">Tu ficha y tu web, listas para Google.</p></li>
-      <li class="par"><p class="par__mal">Los anuncios traen curiosos.</p><i class="par__hilo" aria-hidden="true"></i><p class="par__bien">Cada contacto te llega ya filtrado.</p></li>
-      <li class="par"><p class="par__mal">Nadie sigue los presupuestos.</p><i class="par__hilo" aria-hidden="true"></i><p class="par__bien">Cada uno tiene su recordatorio.</p></li>
-      <li class="par"><p class="par__mal">Facturar te come la tarde.</p><i class="par__hilo" aria-hidden="true"></i><p class="par__bien">La factura queda lista. Vos la emitís.</p></li>
-      <li class="par"><p class="par__mal">No sabés cuánto vendiste.</p><i class="par__hilo" aria-hidden="true"></i><p class="par__bien">Se lo preguntás a tu empresa.</p></li>
-    </ul>
+  <div class="contenedor resuelve__rejilla">
+    <div class="forma" id="forma" role="img" aria-label="Animación: un polvo rojo desordenado se junta y forma una figura dorada para cada problema resuelto."><canvas aria-hidden="true"></canvas></div>
+    <div class="resuelve__lado">
+      <h2 class="ver">Atacamos solo lo que te frena.</h2>
+      <ul class="frenos ver" id="frenos">
+        <li><button type="button">Consultas que se pierden</button><p>Una IA responde y agenda a toda hora.</p></li>
+        <li><button type="button">Te buscan y no aparecés</button><p>Tu ficha y tu web, listas para Google.</p></li>
+        <li><button type="button">Anuncios que traen curiosos</button><p>Cada contacto te llega ya filtrado.</p></li>
+        <li><button type="button">Presupuestos sin seguir</button><p>Cada uno tiene su recordatorio.</p></li>
+        <li><button type="button">Facturar te come la tarde</button><p>La factura queda lista. Vos la emitís.</p></li>
+        <li><button type="button">No sabés cuánto vendiste</button><p>Se lo preguntás a tu empresa.</p></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -350,21 +337,20 @@
     </div>
     <div class="ver">
       <h2>Hecho para una sola empresa. La tuya.</h2>
-      <p class="bajada">Se enciende lo que necesitás. El resto no lo pagás.</p>
+      <p class="bajada">Se enciende solo lo que necesitás.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ 6 · PRECIO ============ -->
-<section class="precio" id="precio">
+<!-- ============ 6 · CÓMO TRABAJAMOS ============ -->
+<section class="trabajo" id="trabajamos">
   <div class="contenedor">
-    <h2 class="precio__titulo ver"><span>Desde</span> USD <span class="num" data-contar="1500">1.500</span></h2>
-    <p class="bajada ver">Más un mensual según lo que lleve. El número exacto sale del diagnóstico y lo ves por escrito antes de decidir.</p>
+    <h2 class="ver">Primero, que te sirva.</h2>
     <ol class="pasos" id="pasos">
-      <li><b>Diagnóstico</b><span>100% sin cargo.</span></li>
-      <li><b>Propuesta</b><span>Qué armamos y cuánto sale.</span></li>
-      <li><b>Prueba</b><span>1 a 2 semanas. Seña del 30%.</span></li>
-      <li><b>Tu sistema</b><span>Mínimo 3 meses.</span></li>
+      <li><b>Diagnóstico</b><span>Una reunión y un mapa de lo que te frena. 100% sin cargo.</span></li>
+      <li><b>Propuesta</b><span>Qué armamos y por qué, por escrito.</span></li>
+      <li><b>Prueba</b><span>Lo usás de 1 a 2 semanas en tu empresa.</span></li>
+      <li><b>Tu sistema</b><span>Funcionando, y creciendo con vos.</span></li>
     </ol>
   </div>
 </section>
@@ -379,12 +365,12 @@
         <p class="respuesta">No. Es 100% sin cargo y no te obliga a contratar nada. Son 30 a 40 minutos, por videollamada o en persona, y te llevás un mapa de una página con lo que frena tu empresa.</p>
       </details>
       <details>
-        <summary>¿Cuánto cuesta el sistema?</summary>
-        <p class="respuesta">Desde USD 1.500 de arranque, más un mensual según lo que incluya. El precio exacto sale del diagnóstico y lo ves por escrito antes de decidir. Se cobra en pesos al dólar del día. Lo que inviertas en anuncios, los mensajes que cobra Meta, el dominio y las licencias van aparte, a tu cargo.</p>
+        <summary>¿Y después del diagnóstico?</summary>
+        <p class="respuesta">Si vemos que te podemos ayudar, te mostramos qué armaríamos y te lo pasamos por escrito, con todas las condiciones. Lo leés tranquilo y decidís vos.</p>
       </details>
       <details>
         <summary>¿Cómo es la prueba?</summary>
-        <p class="respuesta">Armamos el sistema con los datos de tu empresa y lo usás de 1 a 2 semanas. Para empezarla se paga una seña del 30% del arranque, que no se devuelve porque el trabajo ya está hecho. Si seguís, queda a cuenta y el mínimo es de 3 meses. Si no seguís, no pagás nada más.</p>
+        <p class="respuesta">Armamos el sistema con los datos de tu empresa y lo usás de 1 a 2 semanas en el día a día. Las condiciones de la prueba las ves por escrito antes de empezar.</p>
       </details>
       <details>
         <summary>¿La IA es solo de mi empresa?</summary>
@@ -392,7 +378,7 @@
       </details>
       <details>
         <summary>¿Puedo pedir algo nuevo más adelante?</summary>
-        <p class="respuesta">Sí. Si tu empresa necesita otra pantalla u otra automatización, la pedís, te pasamos el precio y la sumamos a tu sistema.</p>
+        <p class="respuesta">Sí. Si tu empresa necesita otra pantalla u otra automatización, la pedís, definimos juntos qué tiene que hacer y la sumamos a tu sistema.</p>
       </details>
       <details>
         <summary>¿De quién son las cuentas y los datos?</summary>
@@ -407,7 +393,7 @@
   <div class="contenedor">
     <div class="cierre__cabeza ver">
       <h2>Empecemos el diagnóstico.</h2>
-      <p class="bajada">Tres toques y coordinamos la reunión.</p>
+      <p class="bajada">Tres toques y coordinamos la reunión. 100% sin cargo.</p>
     </div>
     <form class="test vidrio ver" id="form-diagnostico" novalidate>
       <div class="test__avance" id="test-avance" aria-hidden="true"><i></i></div>
