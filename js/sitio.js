@@ -261,11 +261,11 @@
         } else p.textContent = RESPUESTAS[i][1];
         ia.appendChild(p);
         vistas[i].classList.add('es-activa');
-        if (alTerminar) esperas.push(setTimeout(alTerminar, 6500));
+        if (alTerminar) esperas.push(setTimeout(alTerminar, 1700 + RESPUESTAS[i][1].split(' ').length * 110));
       };
       if (!animar) { mostrar(); return; }
-      esperas.push(setTimeout(function () { charla.appendChild(crear('dice dice--ia es-piensa es-nueva')); }, 500));
-      esperas.push(setTimeout(mostrar, 1500));
+      esperas.push(setTimeout(function () { charla.appendChild(crear('dice dice--ia es-piensa es-nueva')); }, 180));
+      esperas.push(setTimeout(mostrar, 600));
     };
     botones.forEach(function (b, i) {
       b.addEventListener('click', function () { tocado = true; preguntar(i); });

@@ -104,7 +104,7 @@
     if (!s.width || !s.height) return;
     ancho = s.width; alto = s.height; cx = ancho / 2; cy = escena.offsetTop + escena.offsetHeight / 2;
     var pie = titulo.getBoundingClientRect().bottom - s.top;
-    R = ancho < alto * 1.25 ? Math.min(ancho * 0.6, cy - pie + 6) : Math.min(ancho * 0.41, 640);
+    R = ancho < alto * 1.25 ? Math.min(ancho / 2 - 22, cy - pie + 6) : Math.min(ancho * 0.41, 640);
     corte = Math.max(120, pie);
     var d = Math.min(window.devicePixelRatio || 1, 2);
     d = Math.min(d, Math.sqrt(2.6e6 / (ancho * alto))) * calidad;

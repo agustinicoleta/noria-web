@@ -1,4 +1,4 @@
-/* NORIA · sitio v7.4 (2026-12-24). Negro y oro, vidrio. Sin dependencias. */
+/* NORIA · sitio v7.5 (2026-12-24). Negro y oro, vidrio. Sin dependencias. */
 
 :root{
   --fondo:#0D0E11; --fondo-2:#121317; --fondo-3:#181A1F; /* un solo fondo para toda la página */
@@ -218,7 +218,7 @@ h1{margin:0;font-family:var(--titulos);font-weight:600;text-wrap:balance}
 @media (max-width:45rem){
   .hero{padding-top:6.6rem}
   .hero h1{font-size:clamp(2.55rem,11.6vw,4rem)}
-  .escaner{width:calc(100% - 4.5rem);margin:2.6rem auto 0;padding-bottom:3rem}
+  .escaner{width:calc(100% - 2.75rem);margin:2.2rem auto 0;padding-bottom:3rem}
   .marca-iso{left:clamp(31.5%,var(--x),68.5%)}
   .barra:not(.es-solida) .boton--chico{opacity:0;visibility:hidden}
 }
@@ -290,11 +290,12 @@ h1{margin:0;font-family:var(--titulos);font-weight:600;text-wrap:balance}
 html:not(.js) .hilo__pasos,html:not(.js) .hilo__disco{display:none}
 html:not(.js) .hilo,.hilo.sin-gl{background:radial-gradient(38rem 30rem at 50% 60%,rgba(228,197,137,.13),transparent 70%)}
 html:not(.js) .hilo__capa.es-activa,.sin-gl .hilo__caja{display:flex;background:linear-gradient(160deg,#242322,#121215);box-shadow:inset 0 0 0 1px rgba(228,197,137,.3),0 50px 80px -40px #000}
-@media (max-width:24rem){.hilo__capa{font-size:1rem;padding:1.25rem}.hilo__capa--mensaje{padding:.85rem 1.3rem .85rem .85rem}.hilo__pasos button{padding-inline:.8rem;font-size:.95rem}.semana i{height:1.1rem}}
+@media (max-width:45rem){.hilo__capa{width:calc(100vw - 4.5rem);padding:1.3rem;font-size:1.06rem}.hilo__capa--factura{width:min(18rem,100vw - 6rem);padding:1.6rem}.hilo__capa--mensaje{width:max-content;max-width:calc(100vw - 3rem);padding:.85rem 1.4rem .85rem .85rem}.hilo__capa--cobro{width:14.5rem;padding:2.1rem 1rem 1.8rem;font-size:1.8rem}}
+@media (max-width:24rem){.hilo__capa:not(.hilo__capa--cobro){font-size:1rem;padding:1.25rem}.hilo__capa--mensaje{padding:.85rem 1.3rem .85rem .85rem}.hilo__pasos button{padding-inline:.8rem;font-size:.95rem}.semana i{height:1.1rem}}
 @media (max-height:46rem) and (min-width:45rem){.hilo h2{padding-top:2.5rem;font-size:clamp(2.3rem,4.2vw,3.6rem)}.hilo__capa{font-size:1rem}.semana i{height:1.05rem}}
 
 /* ---------- 3 · del desorden al orden ---------- */
-.resuelve{padding-block:var(--seccion)}
+.resuelve{padding-block:var(--seccion) clamp(2.25rem,5vw,4.5rem)}
 .resuelve__rejilla{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
 .resuelve h2{font-size:clamp(2.3rem,4.6vw,4.1rem);max-width:12ch}
 .forma canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -319,11 +320,11 @@ html:not(.js) .forma{display:none}
   .resuelve__lado{display:contents}
   .resuelve h2{order:-1}
   .forma{max-width:21rem}
-  .frenos{margin-top:0;min-height:26rem}
+  .frenos{margin-top:0;min-height:24.5rem}
 }
 
 /* ---------- 4 · la IA de la empresa ---------- */
-.ia{padding-block:clamp(6rem,12vw,11rem) var(--seccion);background:radial-gradient(50rem 34rem at 72% 58%,rgba(228,197,137,.15),transparent 70%)}
+.ia{padding-block:clamp(3.5rem,8vw,7.5rem) var(--seccion);background:radial-gradient(50rem 34rem at 72% 58%,rgba(228,197,137,.15),transparent 70%)}
 .ia__cabeza{text-align:center;display:grid;justify-items:center}
 .ia h2{font-size:clamp(2.7rem,7.4vw,6.6rem);letter-spacing:-.055em;line-height:.98}
 .ventana{margin-top:clamp(2.5rem,5vw,4.5rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:33rem;border-radius:clamp(1.4rem,2.6vw,2.2rem);overflow:hidden}
@@ -336,7 +337,7 @@ html:not(.js) .forma{display:none}
 .dice--ia p{padding-top:.25rem}
 .dice--ia.es-piensa::before{animation:late 1s ease-in-out infinite alternate}
 @keyframes late{from{scale:.82}to{scale:1.1}}
-.dice .p{opacity:0;animation:palabra .5s ease-out both;animation-delay:calc(var(--n)*48ms)}
+.dice .p{opacity:0;animation:palabra .3s ease-out both;animation-delay:calc(var(--n)*22ms)}
 @keyframes palabra{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:none}}
 .vivo .dice--vos.es-nueva,.vivo .dice--ia.es-nueva{animation:llega .7s var(--calma) both}
 .charla__pedidos{display:flex;flex-wrap:wrap;gap:.55rem}
@@ -364,9 +365,9 @@ html:not(.js) .forma{display:none}
 .turnero em{padding-right:.6rem;font-style:normal;font-weight:500}
 .turnero i{height:clamp(3rem,6vw,4.4rem);border-radius:.65rem;background:rgba(244,241,234,.055)}
 .turnero .si{background:linear-gradient(160deg,#EFD6A2,#C79F5A)}
-.vivo .vista.es-activa :is(.deudas li,.vista__accion){animation:llega .8s var(--calma) both;animation-delay:calc(.15s + var(--n)*.14s)}
-.vivo .vista.es-activa .columnas i{animation:crece 1.2s var(--calma) both;animation-delay:calc(var(--n)*80ms)}
-.vivo .vista.es-activa .turnero .si{animation:entra .7s var(--calma) both;animation-delay:calc(var(--n)*90ms)}
+.vivo .vista.es-activa :is(.deudas li,.vista__accion){animation:llega .5s var(--calma) both;animation-delay:calc(.08s + var(--n)*.07s)}
+.vivo .vista.es-activa .columnas i{animation:crece .7s var(--calma) both;animation-delay:calc(var(--n)*40ms)}
+.vivo .vista.es-activa .turnero .si{animation:entra .45s var(--calma) both;animation-delay:calc(var(--n)*45ms)}
 @keyframes crece{from{transform:scaleY(0)}}
 @keyframes entra{from{opacity:0;scale:.4}}
 .ia__rotulo{display:block;margin-top:1.4rem;text-align:center}
