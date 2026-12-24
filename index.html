@@ -6,7 +6,7 @@
 <title>NORIA: consultoría de IA para tu empresa</title>
 <meta name="description" content="Consultoría de IA en Buenos Aires. Diagnóstico 100% sin cargo: encontramos qué frena tu empresa y armamos el sistema que lo resuelve.">
 <link rel="canonical" href="https://noriacorp.com/">
-<meta name="theme-color" content="#07080A">
+<meta name="theme-color" content="#0D0E11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NORIA">
 <meta property="og:locale" content="es_AR">
@@ -97,61 +97,6 @@
     "name": "Argentina"
    },
    "description": "Un sistema armado para una sola empresa, sobre los cuellos de botella que muestra el diagnóstico."
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://noriacorp.com/#preguntas-frecuentes",
-   "inLanguage": "es-AR",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "¿El diagnóstico tiene algún costo?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. Es 100% sin cargo y no te obliga a contratar nada. Son 30 a 40 minutos, por videollamada o en persona, y te llevás un mapa de una página con lo que frena tu empresa."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Y después del diagnóstico?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Si vemos que te podemos ayudar, te mostramos qué armaríamos y te lo pasamos por escrito, con todas las condiciones. Lo leés tranquilo y decidís vos."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Cómo es la prueba?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Armamos el sistema con los datos de tu empresa y lo usás de 1 a 2 semanas en el día a día. Las condiciones de la prueba las ves por escrito antes de empezar."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿La IA es solo de mi empresa?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Trabaja con tu información y solo la ve la gente que vos autorices. Por dentro usa un modelo de inteligencia artificial que ya existe; lo que se hace a medida es lo que sabe, lo que puede hacer y a qué está conectada."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Puedo pedir algo nuevo más adelante?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Sí. Si tu empresa necesita otra pantalla u otra automatización, la pedís, definimos juntos qué tiene que hacer y la sumamos a tu sistema."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿De quién son las cuentas y los datos?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Tuyos. El dominio, el WhatsApp, las redes, la ficha de Google y los datos de tus clientes quedan a tu nombre. Si dejamos de trabajar juntos, siguen siendo tuyos. Queda por escrito."
-     }
-    }
-   ]
   }
  ]
 }
@@ -184,11 +129,9 @@
       <svg aria-hidden="true"><use href="#noria-marca"/></svg>NORIA
     </a>
     <nav class="menu" id="menu" aria-label="Principal">
-      <a href="#cuenta">Tu cuenta</a>
       <a href="#resolvemos">Qué resolvemos</a>
       <a href="#ia">Tu IA</a>
       <a href="#trabajamos">Cómo trabajamos</a>
-      <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="boton boton--chico" href="#diagnostico">Pedí tu diagnóstico</a>
     <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú">
@@ -237,20 +180,42 @@
   </div>
 </section>
 
-<!-- ============ 2 · LA CUENTA: LO QUE SE VA A MANO ============ -->
-<section class="cuenta" id="cuenta">
-  <div class="contenedor cuenta__cabeza ver">
-    <h2>¿Cuánto te cuesta hacerlo a mano?</h2>
-    <output class="cuenta__numero num" id="cuenta-numero" for="p-horas p-valor">$8.320.000</output>
-    <p class="cuenta__estado" id="cuenta-estado"><span class="cuenta__mal"><b id="cuenta-semanas">26 semanas</b> de trabajo, cada año.</span><span class="cuenta__bien">Eso salimos a buscar.</span></p>
-  </div>
-  <div class="cuenta__campo" id="cuenta-campo" role="img" aria-label="Animación: las 52 semanas del año en bloques. Las que se van en tareas a mano se levantan en rojo; una luz las recorre y pasan a dorado."><canvas aria-hidden="true"></canvas></div>
-  <div class="contenedor">
-    <div class="perillas vidrio ver">
-      <label class="perilla"><span>Horas a mano por semana <b id="v-horas">20 h</b></span><input id="p-horas" type="range" min="4" max="80" step="1" value="20"></label>
-      <label class="perilla"><span>Valor de cada hora <b id="v-valor">$8.000</b></span><input id="p-valor" type="range" min="3000" max="25000" step="500" value="8000"></label>
+<!-- ============ 2 · EL HILO: ENTRA UN MENSAJE Y EL RESTO SE HACE SOLO ============ -->
+<section class="hilo" id="hilo">
+  <canvas aria-hidden="true"></canvas>
+  <h2><span>Entra un mensaje.</span> <span>El resto se hace solo.</span></h2>
+  <p class="solo-lector">Ejemplo: Lucía escribe para pedir un lugar. El sistema le responde, agenda el turno, le manda la factura y registra el pago.</p>
+  <div class="hilo__escena" aria-hidden="true">
+    <div class="hilo__caja"></div>
+    <div class="hilo__capa hilo__capa--mensaje">
+      <span class="hueco" data-disco></span>
+      <p><b>Lucía</b>Hola, ¿tienen lugar el jueves?</p>
     </div>
-    <p class="cuenta__nota">Mové y poné tus números. Cada bloque es una semana de tu año.</p>
+    <div class="hilo__capa hilo__capa--charla es-activa">
+      <div class="hilo__quien"><span class="hueco" data-disco></span><b>Lucía</b></div>
+      <p class="globo">Hola, ¿tienen lugar el jueves?</p>
+      <p class="globo globo--va" style="--n:1">Sí, Lucía. Te guardo las 16.</p>
+      <p class="globo" style="--n:2">¡Genial, gracias!</p>
+    </div>
+    <div class="hilo__capa hilo__capa--turno">
+      <ul class="semana"><li><em>L</em><i></i><i class="es-lleno"></i><i></i><i></i><i class="es-lleno"></i><i></i></li><li><em>M</em><i class="es-lleno"></i><i></i><i class="es-lleno"></i><i class="es-lleno"></i><i></i><i></i></li><li><em>M</em><i></i><i class="es-lleno"></i><i></i><i></i><i></i><i class="es-lleno"></i></li><li class="es-hoy"><em>J</em><i class="es-lleno"></i><i></i><i class="es-lleno"></i><i></i><i class="es-nuevo"></i><i></i></li><li><em>V</em><i></i><i class="es-lleno"></i><i></i><i class="es-lleno"></i><i class="es-lleno"></i><i></i></li></ul>
+      <div class="hilo__pie"><span class="hueco" data-disco></span><p><b>Lucía</b>Jueves, 16 h</p><span class="hecho"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.6l4.6 4.6L19.4 7.4"/></svg>Agendado</span></div>
+    </div>
+    <div class="hilo__capa hilo__capa--factura">
+      <p class="hilo__titulo">Factura</p>
+      <div class="hilo__quien"><span class="hueco" data-disco></span><b>Lucía</b></div>
+      <div class="renglones"><i></i><i></i><i></i></div>
+      <span class="hecho"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.6l4.6 4.6L19.4 7.4"/></svg>Enviada</span>
+    </div>
+    <div class="hilo__capa hilo__capa--cobro">
+      <span class="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.6l4.6 4.6L19.4 7.4"/></svg></span>
+      <p>Cobrado.</p>
+    </div>
+    <b class="hilo__disco">L</b>
+  </div>
+  <div class="hilo__pasos" role="group" aria-label="Ver cada paso">
+    <span class="hilo__lente" aria-hidden="true"></span>
+    <button type="button" aria-pressed="true">Consulta</button><button type="button" aria-pressed="false">Turno</button><button type="button" aria-pressed="false">Factura</button><button type="button" aria-pressed="false">Cobro</button>
   </div>
 </section>
 
@@ -355,44 +320,11 @@
   </div>
 </section>
 
-<!-- ============ 7 · PREGUNTAS ============ -->
-<section class="preguntas" id="preguntas">
-  <div class="contenedor preguntas__rejilla">
-    <h2 class="ver">Antes de la reunión</h2>
-    <div class="ver">
-      <details>
-        <summary>¿El diagnóstico tiene algún costo?</summary>
-        <p class="respuesta">No. Es 100% sin cargo y no te obliga a contratar nada. Son 30 a 40 minutos, por videollamada o en persona, y te llevás un mapa de una página con lo que frena tu empresa.</p>
-      </details>
-      <details>
-        <summary>¿Y después del diagnóstico?</summary>
-        <p class="respuesta">Si vemos que te podemos ayudar, te mostramos qué armaríamos y te lo pasamos por escrito, con todas las condiciones. Lo leés tranquilo y decidís vos.</p>
-      </details>
-      <details>
-        <summary>¿Cómo es la prueba?</summary>
-        <p class="respuesta">Armamos el sistema con los datos de tu empresa y lo usás de 1 a 2 semanas en el día a día. Las condiciones de la prueba las ves por escrito antes de empezar.</p>
-      </details>
-      <details>
-        <summary>¿La IA es solo de mi empresa?</summary>
-        <p class="respuesta">Trabaja con tu información y solo la ve la gente que vos autorices. Por dentro usa un modelo de inteligencia artificial que ya existe; lo que se hace a medida es lo que sabe, lo que puede hacer y a qué está conectada.</p>
-      </details>
-      <details>
-        <summary>¿Puedo pedir algo nuevo más adelante?</summary>
-        <p class="respuesta">Sí. Si tu empresa necesita otra pantalla u otra automatización, la pedís, definimos juntos qué tiene que hacer y la sumamos a tu sistema.</p>
-      </details>
-      <details>
-        <summary>¿De quién son las cuentas y los datos?</summary>
-        <p class="respuesta">Tuyos. El dominio, el WhatsApp, las redes, la ficha de Google y los datos de tus clientes quedan a tu nombre. Si dejamos de trabajar juntos, siguen siendo tuyos. Queda por escrito.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
 <!-- ============ 8 · MINI DIAGNÓSTICO ============ -->
 <section class="cierre" id="diagnostico">
   <div class="contenedor">
     <div class="cierre__cabeza ver">
-      <h2>Empecemos el diagnóstico.</h2>
+      <h2>Empecemos con el diagnóstico.</h2>
       <p class="bajada">Tres toques y coordinamos la reunión. 100% sin cargo.</p>
     </div>
     <form class="test vidrio ver" id="form-diagnostico" novalidate>
@@ -473,5 +405,6 @@
 </footer>
 
 <script src="js/sitio.js" defer></script>
+<script src="js/hilo.js" defer></script>
 </body>
 </html>
